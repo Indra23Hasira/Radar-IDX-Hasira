@@ -1569,6 +1569,66 @@
     }
   }
 
+
+  // ---------- Walk-forward ambang pantulan (Top 3 "belum lari") ----------
+  // Pertanyaan: kalau ambang "indeks pasar 5 hari ≤ X%" dipilih HANYA dari data yang sudah
+  // diketahui sebelum suatu bulan, apakah hasilnya tetap bagus di bulan itu?
+  // Data latih = hari yang H10-nya sudah selesai sebelum hari bursa pertama bulan uji (tanpa
+  // mengintip). Metrik = rata-rata H10 per hari (Top 3, setelah fee). Ambang −3% sekarang
+  // ditemukan dari data Agu–Nov, jadi angka "tetap −3%" di bulan-bulan itu belum jujur.
+  const WF_THRESHOLDS = [null, -1, -2, -3, -4, -5];
+  function raporWalkForward(docs){
+    const rule = RAPOR_RULES.find(r => r.key === 'top3');
+    const mk = new Map(docs.map(d => [d.date, d.market && d.market.mkt5 != null ? d.market.mkt5 : null]));
+    const days = raporDays(docs, rule, 10).map(x => ({ ...x, mkt5: mk.get(x.date), net: x.mean - BL_FEE_PCT })).filter(x => x.si != null).sort((a,b) => a.si - b.si);
+    const pass = (x, T) => T == null || (x.mkt5 != null && x.mkt5 <= T);
+    const months = [...new Set(days.map(x => x.date.slice(0,7)))];
+    const folds = [];
+    months.forEach(m => {
+      const test = days.filter(x => x.date.slice(0,7) === m);
+      const firstSi = Math.min(...docs.filter(d => d.si != null && d.date.slice(0,7) === m).map(d => d.si));
+      const train = days.filter(x => x.si + 10 < firstSi);
+      const scored = WF_THRESHOLDS.map(T => { const t = train.filter(x => pass(x, T)); return { T, n: t.length, v: rMean(t.map(x => x.net)) }; }).filter(c => c.n >= 5);
+      if(!scored.length) return; // belum cukup data untuk memilih
+      const best = scored.reduce((a,b) => b.v > a.v ? b : a);
+      const pick = test.filter(x => pass(x, best.T)), fix = test.filter(x => pass(x, BL_BOUNCE_MKT5));
+      folds.push({ m, T: best.T, trainV: best.v, trainN: best.n, test: pick, fixed: fix, all: test });
+    });
+    const pool = k => folds.flatMap(f => f[k]);
+    const sum = list => ({ n: list.length, v: rMean(list.map(x => x.net)), win: list.length ? list.filter(x => x.net > 0).length / list.length * 100 : null });
+    return { folds, sel: sum(pool('test')), fixed: sum(pool('fixed')), all: sum(pool('all')), nDays: days.length };
+  }
+  function renderRaporWalkForward(docs){
+    const pct = v => v == null || !isFinite(v) ? '-' : (v>=0?'+':'') + v.toFixed(2) + '%';
+    const cls = v => v == null ? '' : (v >= 0 ? 'pos' : 'neg');
+    const tl = T => T == null ? 'semua hari' : `≤ ${T}%`;
+    const w = raporWalkForward(docs);
+    let h = `<div class="table-section-title">🧭 Walk-forward ambang pantulan — Top 3 "belum lari"</div>
+      <div class="msg-box info"><div>Tiap bulan, ambang "indeks pasar 5 hari ≤ X%" (pilihan: ${WF_THRESHOLDS.map(tl).join(', ')}) dipilih <b>hanya dari hari yang H10-nya sudah selesai sebelum bulan itu</b>, lalu dipakai di bulan itu. Kalau hasil "pilih otomatis" jauh di bawah "tetap ${BL_BOUNCE_MKT5}%", berarti ambang sekarang terlalu pas dengan data lama (overfit). Nilai = rata-rata H10 per hari setelah fee ${BL_FEE_PCT}%, live + backtest${raporDedupe ? ', sekali per saham' : ''}.</div></div>`;
+    if(!w.folds.length){
+      return h + `<div class="empty-state"><div class="msg">Belum cukup data: butuh minimal 5 hari dengan H10 selesai sebelum suatu bulan (sekarang ${w.nDays} hari H10 selesai total).</div></div>`;
+    }
+    const row = (label, s, note) => `<tr><td><b>${label}</b>${note ? `<div style="font-size:10px;color:var(--text-faint);">${note}</div>` : ''}</td><td>${s.n}</td><td class="${cls(s.v)}">${pct(s.v)}</td><td>${s.win != null ? s.win.toFixed(0) + '%' : '-'}</td></tr>`;
+    h += `<div class="preview-table-wrap"><table><thead><tr><th>Cara memilih hari beli (bulan uji saja)</th><th>Hari dibeli</th><th>Rata H10 setelah fee</th><th>Hari untung</th></tr></thead><tbody>
+      ${row('Pilih otomatis tiap bulan (jujur)', w.sel, 'ambang dipilih dari data sebelum bulan itu')}
+      ${row(`Tetap ${BL_BOUNCE_MKT5}% (aturan aktif)`, w.fixed, 'ambang ini ditemukan dari data Agu–Nov → di bulan-bulan itu belum jujur')}
+      ${row('Beli tiap hari (tanpa filter)', w.all, 'pembanding')}
+      </tbody></table></div>
+      <div class="preview-table-wrap" style="margin-top:8px;"><table><thead><tr><th>Bulan uji</th><th>Ambang terpilih</th><th>Di data latih</th><th>Hasil di bulan itu (otomatis)</th><th>Tetap ${BL_BOUNCE_MKT5}%</th><th>Semua hari</th></tr></thead><tbody>` +
+      w.folds.map(f => { const a = rMean(f.test.map(x=>x.net)), b = rMean(f.fixed.map(x=>x.net)), c = rMean(f.all.map(x=>x.net));
+        return `<tr><td>${f.m}</td><td>${tl(f.T)}</td><td class="${cls(f.trainV)}">${pct(f.trainV)} <span style="font-size:10px;color:var(--text-faint);">(${f.trainN} hari)</span></td>
+          <td class="${cls(a)}">${f.test.length ? pct(a) : '-'} <span style="font-size:10px;color:var(--text-faint);">(${f.test.length} hari)</span></td>
+          <td class="${cls(b)}">${f.fixed.length ? pct(b) : '-'} <span style="font-size:10px;color:var(--text-faint);">(${f.fixed.length})</span></td>
+          <td class="${cls(c)}">${pct(c)} <span style="font-size:10px;color:var(--text-faint);">(${f.all.length})</span></td></tr>`; }).join('') + `</tbody></table></div>`;
+    const gap = (w.fixed.v != null && w.sel.v != null) ? w.fixed.v - w.sel.v : null;
+    const verdict = w.folds.length < 3 ? `⏳ Baru ${w.folds.length} bulan uji — terlalu sedikit untuk vonis. Pakai tabel ini sebagai alarm awal saja; nilai lagi tiap bulan.`
+      : gap != null && gap > 1 ? `⚠ Aturan tetap ${BL_BOUNCE_MKT5}% unggul ${pct(gap)} dari versi jujur: sebagian keunggulannya kemungkinan karena ambangnya dipilih setelah melihat data. Tetap pakai lot kecil.`
+      : w.sel.v != null && w.sel.v > 0 ? `✅ Versi jujur tetap positif (${pct(w.sel.v)}/hari beli) — pemilihan ambang tidak sekadar mengikuti data lama.`
+      : `⚠ Versi jujur belum positif (${pct(w.sel.v)}) — keunggulan pantulan belum terbukti di luar data tempat ia ditemukan.`;
+    h += `<div class="msg-box ${verdict.startsWith('✅') ? 'success' : verdict.startsWith('⏳') ? 'info' : 'warning'}" style="margin-top:8px;"><div>${verdict}</div></div>`;
+    return h;
+  }
+
   function renderRapor(docs){
     const pct = v => v == null || !isFinite(v) ? '-' : (v>=0?'+':'') + v.toFixed(2) + '%';
     const cls = v => v == null ? '' : (v >= 0 ? 'pos' : 'neg');
@@ -1602,6 +1662,8 @@
           <td class="${cls(s.a5)}">${pct(s.a5)}</td><td class="${cls(s.a10)}">${pct(s.a10)} <span style="font-size:10px;color:var(--text-faint);">± ${s.se10!=null?s.se10.toFixed(2):'-'}</span></td><td><span class="${cls(s.aA)}">${pct(s.aA)}</span> / <span class="${cls(s.aB)}">${pct(s.aB)}</span></td><td class="${cls(s.p10)}">${pct(s.p10)}</td><td>${p0(s.win10)}</td><td>${p0(s.up5)}</td><td>${p0(s.dn5)}</td></tr>`; }).join('') +
         `</tbody></table></div>`;
     });
+
+    try{ html += renderRaporWalkForward(docs); }catch(e){ console.error('walk-forward rapor gagal:', e); }
 
     // --- menurut kondisi pasar (gabungan live + backtest)
     const conds = [
