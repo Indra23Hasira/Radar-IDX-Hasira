@@ -1,0 +1,6 @@
+{
+  "name": "radar-idx-macro",
+  "private": true,
+  "type": "module",
+  "description": "Script GitHub Actions: update data/macro.json (makro global FRED + Yahoo). Tanpa dependency."
+}

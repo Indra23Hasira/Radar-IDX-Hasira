@@ -268,6 +268,13 @@
   .macro-field{ font-size:11.5px; color:var(--text-dim); }
   .macro-field b{ color:var(--text); font-family:'IBM Plex Mono'; }
   .macro-updated{ font-size:10.5px; color:var(--text-faint); }
+  /* Makro global otomatis (data/macro.json dari GitHub Actions, sumber FRED + Yahoo) */
+  .gm-box{ flex-basis:100%; border-top:1px dashed var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px; }
+  .gm-row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .gm-title{ font-size:11.5px; color:var(--text-dim); font-weight:600; }
+  .gm-reasons{ margin:0; padding-left:18px; font-size:11.5px; color:var(--text-dim); display:flex; flex-direction:column; gap:2px; }
+  .gm-reasons .pos{ color:var(--positive); } .gm-reasons .neg{ color:var(--negative); }
+  .gm-foot{ font-size:10.5px; color:var(--text-faint); }
   .btn-edit-macro{ background:transparent; border:1px solid var(--border); color:var(--text-dim); border-radius:var(--radius);
     padding:7px 14px; font-size:11.5px; cursor:pointer; font-family:'Inter'; white-space:nowrap; }
   .btn-edit-macro:hover{ border-color:var(--gold-dim); color:var(--gold); }
@@ -1328,6 +1335,7 @@
       }));
 
       let html = '';
+      if(!window.RADAR_DEMO){ try{ html += globalMacroLine(await loadGlobalMacro()); }catch(e){ /* makro opsional */ } } // demo: data fiktif, jangan dicampur makro asli
       if(bounce){
         html += `<div class="msg-box success" style="font-size:13.5px; margin-top:0;"><div>✅ <b>BOLEH ENTRY</b> — kondisi pantulan aktif di data ${fmtTgl(latestDate)} (indeks pasar 5 hari <b>${pct(mk.mkt5)}</b> ≤ −3%). Kandidat di bawah dibeli <b>${fmtTgl(entryDate)}</b> dengan antrian di <b>harga close kemarin</b> (jangan kejar di atasnya), setelah lolos analisamu sendiri. Rencana jual: close hari bursa ke-5 (${fmtTgl(day5)}) sampai ke-10 (${fmtTgl(day10)}).</div></div>`;
       }else if(mk && mk.mkt5 != null){
@@ -2655,6 +2663,55 @@
   let holdSubview = 'candidates';
   let macroStatusData = null;
   let dxyData = null; // { price, changePct5d, trend, fetchedAt } — auto-fetch, terpisah dari macroStatusData (manual)
+  let globalMacro = null; // isi data/macro.json (FRED + Yahoo, diupdate GitHub Actions tiap pagi WIB)
+  let globalMacroPromise = null;
+
+  // Makro global dibaca dari file statis di repo ini (bukan Firestore) → 0 kuota baca.
+  function loadGlobalMacro(){
+    if(!globalMacroPromise){
+      globalMacroPromise = fetch('data/macro.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(j => (globalMacro = j))
+        .catch(err => { console.warn('data/macro.json belum tersedia:', err.message); globalMacro = null; return null; });
+    }
+    return globalMacroPromise;
+  }
+
+  function gmFmt(v, dp = 2){ return v == null || !isFinite(v) ? '-' : Number(v).toFixed(dp); }
+  function gmSign(v){ return v == null ? '' : v >= 0 ? '+' : ''; }
+
+  // Satu baris ringkas (dipakai di tab Eksekusi)
+  function globalMacroLine(m){
+    if(!m) return '';
+    const top = (m.reasons || []).slice().sort((a,b) => Math.abs(b.pts) - Math.abs(a.pts))[0];
+    const updated = m.asOf ? new Date(m.asOf).toLocaleDateString('id-ID', { day:'2-digit', month:'short' }) : '-';
+    return `<div class="msg-box info" style="font-size:12.5px;"><div>🌐 <b>Makro global: ${m.labelText} (${m.score})</b>${top ? ' — ' + top.text : ''}. <span style="color:var(--text-faint);">Informasi saja, tidak mengubah aturan entry. Update ${updated}; detail di tab 🏛️ Hold.</span></div></div>`;
+  }
+
+  function renderGlobalMacroBox(){
+    const el = document.getElementById('gmBox');
+    if(!el) return;
+    const m = globalMacro;
+    if(!m){
+      el.innerHTML = `<div class="gm-foot">Makro global otomatis belum tersedia (menunggu GitHub Actions "Update makro global" jalan pertama kali).</div>`;
+      return;
+    }
+    const curveTxt = { normal:'normal', inverted:'terbalik', 're-steepening':'pasca-inversi' }[m.curve?.state] || '';
+    const updated = m.asOf ? new Date(m.asOf).toLocaleString('id-ID', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : '-';
+    const reasons = (m.reasons || []).map(r => `<li class="${r.pts > 0 ? 'pos' : 'neg'}">${r.pts > 0 ? '+' : ''}${r.pts} · ${r.text}</li>`).join('') || '<li>Tidak ada sinyal makro yang menonjol.</li>';
+    el.innerHTML = `
+      <div class="gm-row">
+        <span class="gm-title">🌐 Makro global (otomatis)</span>
+        <span class="macro-status-badge ${m.label}">${m.labelText} · ${m.score}</span>
+        <span class="macro-field">USD/IDR: <b>${m.idr?.value != null ? Math.round(m.idr.value).toLocaleString('id-ID') : '-'} ${m.idr?.chg20Pct != null ? '(' + gmSign(m.idr.chg20Pct) + gmFmt(m.idr.chg20Pct, 1) + '% 1bl)' : ''}</b></span>
+        <span class="macro-field">US 10Y: <b>${gmFmt(m.us10y?.value)}% ${m.us10y?.chg20 != null ? '(' + gmSign(m.us10y.chg20) + gmFmt(m.us10y.chg20 * 100, 0) + ' bps)' : ''}</b></span>
+        <span class="macro-field">Kurva 10Y−2Y: <b>${gmFmt(m.curve?.t10y2y)} ${curveTxt}</b></span>
+        <span class="macro-field">Spread HY: <b>${gmFmt(m.hy?.value)}%</b></span>
+        <span class="macro-field">Fed Funds: <b>${gmFmt(m.fedFunds)}%</b></span>
+      </div>
+      <ul class="gm-reasons">${reasons}</ul>
+      <div class="gm-foot">Sumber: ${m.source || 'FRED + Yahoo'} · update ${updated} · skor 50 = netral, ≥60 mendukung, ≤40 hati-hati. Informasi saja: tidak mengubah skor radar maupun aturan entry. Pasca-inversi = kurva yield baru keluar dari terbalik.</div>`;
+  }
   let fundamentalDocsCache = null; // cache array {id, ...data} dari collection fundamentalData
   let holdPrefill = null; // {ticker, companyName} — dipakai buat lompat dari Kandidat/Edit ke form Input
 
@@ -2746,6 +2803,18 @@
   // gak valid di Yahoo, gagal dengan pesan jelas — field makro manual (Yield SUN,
   // APBN) tetap jalan normal terlepas dari ini.
   async function fetchDXY(){
+    const m = await loadGlobalMacro();
+    renderGlobalMacroBox();
+    if(m && m.dollar && m.dollar.dxy != null){
+      dxyData = { price: m.dollar.dxy, changePct5d: m.dollar.dxyChg5Pct ?? 0, trend: m.dollar.dxyTrend || 'sideways', fetchedAt: m.asOf };
+      const badge = document.getElementById('dxyBadge');
+      if(badge) renderDXYBadge();
+      return;
+    }
+    await fetchDXYFromYahoo(); // cadangan: cara lama lewat rantai proxy
+  }
+
+  async function fetchDXYFromYahoo(){
     try{
       const yahooUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&range=10d';
       const json = await fetchViaDXYProxyChain(yahooUrl, 6000);
@@ -2801,9 +2870,11 @@
           <span class="macro-updated">${updatedStr ? 'Update terakhir: ' + updatedStr : 'Belum pernah diisi'}</span>
         </div>
         <button class="btn-edit-macro" id="btnEditMacro">✏️ Edit Status Makro</button>
+        <div class="gm-box" id="gmBox"></div>
       `;
       document.getElementById('btnEditMacro').addEventListener('click', () => renderMacroPanel(false));
       renderDXYBadge();
+      renderGlobalMacroBox();
     }else{
       panel.innerHTML = `
         <div class="fund-grid" style="flex:1; margin-bottom:0;">
