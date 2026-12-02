@@ -1,0 +1,62 @@
+{
+  "asOf": "2026-12-02T02:43:53.406Z",
+  "curve": {
+    "t10y2y": 0.19,
+    "t10y3m": 0.61,
+    "state": "normal",
+    "date": "2026-11-30"
+  },
+  "hy": {
+    "value": 3.6,
+    "chg20": 0.17,
+    "level": "normal",
+    "date": "2026-11-30"
+  },
+  "dollar": {
+    "broad": 123.99,
+    "broadChg20Pct": 1.76,
+    "broadDate": "2026-11-27",
+    "dxy": 104.76,
+    "dxyChg5Pct": 0.91,
+    "dxyTrend": "up",
+    "dxyDate": "2026-12-02"
+  },
+  "us10y": {
+    "value": 4.93,
+    "chg20": -0.05,
+    "date": "2026-11-30"
+  },
+  "fedFunds": 3.89,
+  "idr": {
+    "value": 18300,
+    "chg5Pct": 0.47,
+    "chg20Pct": 4.36,
+    "date": "2026-12-02"
+  },
+  "score": 37,
+  "label": "caution",
+  "labelText": "Makro hati-hati",
+  "reasons": [
+    {
+      "pts": 5,
+      "text": "Kurva yield normal (0.19)"
+    },
+    {
+      "pts": -8,
+      "text": "Dolar AS menguat 1.8% dalam ±1 bulan"
+    },
+    {
+      "pts": -10,
+      "text": "Rupiah melemah 4.4% dalam ±1 bulan (USD/IDR 18300)"
+    }
+  ],
+  "errors": [],
+  "source": "FRED (St. Louis Fed) + Yahoo Finance",
+  "history": [
+    {
+      "date": "2026-12-02",
+      "score": 37,
+      "label": "caution"
+    }
+  ]
+}
