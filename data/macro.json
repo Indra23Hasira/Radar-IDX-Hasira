@@ -1,10 +1,10 @@
 {
-  "asOf": "2026-12-03T21:48:09.328Z",
+  "asOf": "2026-12-04T11:15:28.208Z",
   "curve": {
-    "t10y2y": 0.21,
+    "t10y2y": 0.22,
     "t10y3m": 0.74,
     "state": "normal",
-    "date": "2026-12-02"
+    "date": "2026-12-03"
   },
   "hy": {
     "value": 3.48,
@@ -16,10 +16,10 @@
     "broad": 123.99,
     "broadChg20Pct": 1.76,
     "broadDate": "2026-11-27",
-    "dxy": 105.05,
-    "dxyChg5Pct": 1.33,
+    "dxy": 105.27,
+    "dxyChg5Pct": 1.21,
     "dxyTrend": "up",
-    "dxyDate": "2026-12-03"
+    "dxyDate": "2026-12-04"
   },
   "us10y": {
     "value": 5.07,
@@ -28,10 +28,10 @@
   },
   "fedFunds": 3.89,
   "idr": {
-    "value": 18431,
-    "chg5Pct": 1.03,
-    "chg20Pct": 5.26,
-    "date": "2026-12-03"
+    "value": 18400,
+    "chg5Pct": 3.91,
+    "chg20Pct": 5.27,
+    "date": "2026-12-04"
   },
   "score": 49,
   "label": "neutral",
@@ -43,7 +43,7 @@
     },
     {
       "pts": 5,
-      "text": "Kurva yield normal (0.21)"
+      "text": "Kurva yield normal (0.22)"
     },
     {
       "pts": -8,
@@ -51,7 +51,7 @@
     },
     {
       "pts": -10,
-      "text": "Rupiah melemah 5.3% dalam ±1 bulan (USD/IDR 18431)"
+      "text": "Rupiah melemah 5.3% dalam ±1 bulan (USD/IDR 18400)"
     }
   ],
   "errors": [],
@@ -64,6 +64,11 @@
     },
     {
       "date": "2026-12-03",
+      "score": 49,
+      "label": "neutral"
+    },
+    {
+      "date": "2026-12-04",
       "score": 49,
       "label": "neutral"
     }
