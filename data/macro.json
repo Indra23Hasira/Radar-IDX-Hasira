@@ -1,39 +1,39 @@
 {
-  "asOf": "2026-12-04T11:15:28.208Z",
+  "asOf": "2026-12-07T03:46:50.416Z",
   "curve": {
     "t10y2y": 0.22,
-    "t10y3m": 0.74,
+    "t10y3m": 0.67,
     "state": "normal",
-    "date": "2026-12-03"
+    "date": "2026-12-04"
   },
   "hy": {
     "value": 3.48,
-    "chg20": 0.16,
+    "chg20": 0,
     "level": "tenang",
-    "date": "2026-12-02"
+    "date": "2026-12-03"
   },
   "dollar": {
     "broad": 123.99,
     "broadChg20Pct": 1.76,
     "broadDate": "2026-11-27",
-    "dxy": 105.27,
-    "dxyChg5Pct": 1.21,
+    "dxy": 104.99,
+    "dxyChg5Pct": 0.58,
     "dxyTrend": "up",
-    "dxyDate": "2026-12-04"
+    "dxyDate": "2026-12-07"
   },
   "us10y": {
-    "value": 5.07,
-    "chg20": 0.16,
-    "date": "2026-12-02"
+    "value": 5.08,
+    "chg20": 0.13,
+    "date": "2026-12-03"
   },
   "fedFunds": 3.89,
   "idr": {
     "value": 18400,
-    "chg5Pct": 3.91,
-    "chg20Pct": 5.27,
-    "date": "2026-12-04"
+    "chg5Pct": 0.27,
+    "chg20Pct": 1.68,
+    "date": "2026-12-07"
   },
-  "score": 49,
+  "score": 59,
   "label": "neutral",
   "labelText": "Makro netral",
   "reasons": [
@@ -48,10 +48,6 @@
     {
       "pts": -8,
       "text": "Dolar AS menguat 1.8% dalam ±1 bulan"
-    },
-    {
-      "pts": -10,
-      "text": "Rupiah melemah 5.3% dalam ±1 bulan (USD/IDR 18400)"
     }
   ],
   "errors": [],
@@ -70,6 +66,11 @@
     {
       "date": "2026-12-04",
       "score": 49,
+      "label": "neutral"
+    },
+    {
+      "date": "2026-12-07",
+      "score": 59,
       "label": "neutral"
     }
   ]
