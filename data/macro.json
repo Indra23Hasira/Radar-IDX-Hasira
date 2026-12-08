@@ -1,53 +1,49 @@
 {
-  "asOf": "2026-12-07T03:46:50.416Z",
+  "asOf": "2026-12-08T07:51:50.807Z",
   "curve": {
     "t10y2y": 0.22,
-    "t10y3m": 0.67,
+    "t10y3m": 0.64,
     "state": "normal",
-    "date": "2026-12-04"
+    "date": "2026-12-07"
   },
   "hy": {
-    "value": 3.48,
-    "chg20": 0,
-    "level": "tenang",
-    "date": "2026-12-03"
+    "value": 3.55,
+    "chg20": 0.13,
+    "level": "normal",
+    "date": "2026-12-04"
   },
   "dollar": {
-    "broad": 123.99,
-    "broadChg20Pct": 1.76,
-    "broadDate": "2026-11-27",
-    "dxy": 104.99,
-    "dxyChg5Pct": 0.58,
-    "dxyTrend": "up",
-    "dxyDate": "2026-12-07"
+    "broad": 124.59,
+    "broadChg20Pct": 2.63,
+    "broadDate": "2026-12-04",
+    "dxy": 104.69,
+    "dxyChg5Pct": -0.02,
+    "dxyTrend": "sideways",
+    "dxyDate": "2026-12-08"
   },
   "us10y": {
-    "value": 5.08,
-    "chg20": 0.13,
-    "date": "2026-12-03"
+    "value": 5.01,
+    "chg20": 0.11,
+    "date": "2026-12-04"
   },
   "fedFunds": 3.89,
   "idr": {
-    "value": 18400,
-    "chg5Pct": 0.27,
-    "chg20Pct": 1.68,
-    "date": "2026-12-07"
+    "value": 18375,
+    "chg5Pct": 0.69,
+    "chg20Pct": 1.75,
+    "date": "2026-12-08"
   },
-  "score": 59,
-  "label": "neutral",
-  "labelText": "Makro netral",
+  "score": 40,
+  "label": "caution",
+  "labelText": "Makro hati-hati",
   "reasons": [
-    {
-      "pts": 12,
-      "text": "Spread HY 3.48% rendah: pasar kredit tenang"
-    },
     {
       "pts": 5,
       "text": "Kurva yield normal (0.22)"
     },
     {
-      "pts": -8,
-      "text": "Dolar AS menguat 1.8% dalam ±1 bulan"
+      "pts": -15,
+      "text": "Dolar AS menguat 2.6% dalam ±1 bulan: tekanan kuat ke pasar berkembang"
     }
   ],
   "errors": [],
@@ -72,6 +68,11 @@
       "date": "2026-12-07",
       "score": 59,
       "label": "neutral"
+    },
+    {
+      "date": "2026-12-08",
+      "score": 40,
+      "label": "caution"
     }
   ]
 }
