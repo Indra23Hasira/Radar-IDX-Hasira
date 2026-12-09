@@ -1,37 +1,37 @@
 {
-  "asOf": "2026-12-08T07:51:50.807Z",
+  "asOf": "2026-12-09T07:06:43.271Z",
   "curve": {
-    "t10y2y": 0.22,
+    "t10y2y": 0.18,
     "t10y3m": 0.64,
     "state": "normal",
-    "date": "2026-12-07"
+    "date": "2026-12-08"
   },
   "hy": {
-    "value": 3.55,
-    "chg20": 0.13,
+    "value": 3.63,
+    "chg20": 0.29,
     "level": "normal",
-    "date": "2026-12-04"
+    "date": "2026-12-07"
   },
   "dollar": {
     "broad": 124.59,
     "broadChg20Pct": 2.63,
     "broadDate": "2026-12-04",
-    "dxy": 104.69,
-    "dxyChg5Pct": -0.02,
+    "dxy": 104.87,
+    "dxyChg5Pct": 0.03,
     "dxyTrend": "sideways",
-    "dxyDate": "2026-12-08"
+    "dxyDate": "2026-12-09"
   },
   "us10y": {
     "value": 5.01,
-    "chg20": 0.11,
-    "date": "2026-12-04"
+    "chg20": 0.17,
+    "date": "2026-12-07"
   },
   "fedFunds": 3.89,
   "idr": {
-    "value": 18375,
-    "chg5Pct": 0.69,
-    "chg20Pct": 1.75,
-    "date": "2026-12-08"
+    "value": 18385,
+    "chg5Pct": 2.98,
+    "chg20Pct": 1.35,
+    "date": "2026-12-09"
   },
   "score": 40,
   "label": "caution",
@@ -39,7 +39,7 @@
   "reasons": [
     {
       "pts": 5,
-      "text": "Kurva yield normal (0.22)"
+      "text": "Kurva yield normal (0.18)"
     },
     {
       "pts": -15,
@@ -71,6 +71,11 @@
     },
     {
       "date": "2026-12-08",
+      "score": 40,
+      "label": "caution"
+    },
+    {
+      "date": "2026-12-09",
       "score": 40,
       "label": "caution"
     }
