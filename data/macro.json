@@ -1,49 +1,53 @@
 {
-  "asOf": "2026-12-09T07:06:43.271Z",
+  "asOf": "2026-12-10T10:46:48.348Z",
   "curve": {
-    "t10y2y": 0.18,
-    "t10y3m": 0.64,
+    "t10y2y": 0.14,
+    "t10y3m": 0.54,
     "state": "normal",
-    "date": "2026-12-08"
+    "date": "2026-12-09"
   },
   "hy": {
-    "value": 3.63,
-    "chg20": 0.29,
+    "value": 3.6,
+    "chg20": 0.3,
     "level": "normal",
-    "date": "2026-12-07"
+    "date": "2026-12-08"
   },
   "dollar": {
     "broad": 124.59,
     "broadChg20Pct": 2.63,
     "broadDate": "2026-12-04",
-    "dxy": 104.87,
-    "dxyChg5Pct": 0.03,
+    "dxy": 104.78,
+    "dxyChg5Pct": -0.25,
     "dxyTrend": "sideways",
-    "dxyDate": "2026-12-09"
+    "dxyDate": "2026-12-10"
   },
   "us10y": {
     "value": 5.01,
-    "chg20": 0.17,
-    "date": "2026-12-07"
+    "chg20": 0.15,
+    "date": "2026-12-08"
   },
   "fedFunds": 3.89,
   "idr": {
-    "value": 18385,
-    "chg5Pct": 2.98,
-    "chg20Pct": 1.35,
-    "date": "2026-12-09"
+    "value": 18365,
+    "chg5Pct": -0.17,
+    "chg20Pct": 5.01,
+    "date": "2026-12-10"
   },
-  "score": 40,
+  "score": 30,
   "label": "caution",
   "labelText": "Makro hati-hati",
   "reasons": [
     {
       "pts": 5,
-      "text": "Kurva yield normal (0.18)"
+      "text": "Kurva yield normal (0.14)"
     },
     {
       "pts": -15,
       "text": "Dolar AS menguat 2.6% dalam ±1 bulan: tekanan kuat ke pasar berkembang"
+    },
+    {
+      "pts": -10,
+      "text": "Rupiah melemah 5.0% dalam ±1 bulan (USD/IDR 18365)"
     }
   ],
   "errors": [],
@@ -77,6 +81,11 @@
     {
       "date": "2026-12-09",
       "score": 40,
+      "label": "caution"
+    },
+    {
+      "date": "2026-12-10",
+      "score": 30,
       "label": "caution"
     }
   ]
