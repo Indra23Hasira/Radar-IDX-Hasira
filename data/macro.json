@@ -1,53 +1,57 @@
 {
-  "asOf": "2026-12-11T11:46:59.794Z",
+  "asOf": "2026-12-16T04:46:03.847Z",
   "curve": {
-    "t10y2y": 0.15,
-    "t10y3m": 0.57,
+    "t10y2y": 0.17,
+    "t10y3m": 0.45,
     "state": "normal",
-    "date": "2026-12-10"
+    "date": "2026-12-15"
   },
   "hy": {
-    "value": 3.65,
-    "chg20": 0.35,
+    "value": 3.85,
+    "chg20": 0.51,
     "level": "normal",
-    "date": "2026-12-09"
+    "date": "2026-12-14"
   },
   "dollar": {
-    "broad": 124.59,
-    "broadChg20Pct": 2.63,
-    "broadDate": "2026-12-04",
-    "dxy": 105.15,
-    "dxyChg5Pct": 0.23,
-    "dxyTrend": "sideways",
-    "dxyDate": "2026-12-11"
+    "broad": 125.16,
+    "broadChg20Pct": 2.14,
+    "broadDate": "2026-12-11",
+    "dxy": 106,
+    "dxyChg5Pct": 1.21,
+    "dxyTrend": "up",
+    "dxyDate": "2026-12-16"
   },
   "us10y": {
-    "value": 4.92,
-    "chg20": 0.04,
-    "date": "2026-12-09"
+    "value": 4.86,
+    "chg20": -0.29,
+    "date": "2026-12-14"
   },
-  "fedFunds": 3.89,
+  "fedFunds": 4.14,
   "idr": {
-    "value": 18400,
-    "chg5Pct": 2.11,
-    "chg20Pct": 4.35,
-    "date": "2026-12-11"
+    "value": 18412,
+    "chg5Pct": 0.18,
+    "chg20Pct": 4.26,
+    "date": "2026-12-16"
   },
-  "score": 30,
+  "score": 15,
   "label": "caution",
   "labelText": "Makro hati-hati",
   "reasons": [
     {
+      "pts": -15,
+      "text": "Spread HY melebar 0.51 poin dalam ±1 bulan: risk-off mulai"
+    },
+    {
       "pts": 5,
-      "text": "Kurva yield normal (0.15)"
+      "text": "Kurva yield normal (0.17)"
     },
     {
       "pts": -15,
-      "text": "Dolar AS menguat 2.6% dalam ±1 bulan: tekanan kuat ke pasar berkembang"
+      "text": "Dolar AS menguat 2.1% dalam ±1 bulan: tekanan kuat ke pasar berkembang"
     },
     {
       "pts": -10,
-      "text": "Rupiah melemah 4.3% dalam ±1 bulan (USD/IDR 18400)"
+      "text": "Rupiah melemah 4.3% dalam ±1 bulan (USD/IDR 18412)"
     }
   ],
   "errors": [],
@@ -91,6 +95,11 @@
     {
       "date": "2026-12-11",
       "score": 30,
+      "label": "caution"
+    },
+    {
+      "date": "2026-12-16",
+      "score": 15,
       "label": "caution"
     }
   ]
