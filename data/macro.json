@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T04:46:03.847Z",
+  "asOf": "2026-12-16T09:57:41.859Z",
   "curve": {
     "t10y2y": 0.17,
     "t10y3m": 0.45,
@@ -16,8 +16,8 @@
     "broad": 125.16,
     "broadChg20Pct": 2.14,
     "broadDate": "2026-12-11",
-    "dxy": 106,
-    "dxyChg5Pct": 1.21,
+    "dxy": 106.2,
+    "dxyChg5Pct": 1.4,
     "dxyTrend": "up",
     "dxyDate": "2026-12-16"
   },
@@ -28,9 +28,9 @@
   },
   "fedFunds": 4.14,
   "idr": {
-    "value": 18412,
-    "chg5Pct": 0.18,
-    "chg20Pct": 4.26,
+    "value": 18390,
+    "chg5Pct": 0.06,
+    "chg20Pct": 4.13,
     "date": "2026-12-16"
   },
   "score": 15,
@@ -51,7 +51,7 @@
     },
     {
       "pts": -10,
-      "text": "Rupiah melemah 4.3% dalam ±1 bulan (USD/IDR 18412)"
+      "text": "Rupiah melemah 4.1% dalam ±1 bulan (USD/IDR 18390)"
     }
   ],
   "errors": [],
