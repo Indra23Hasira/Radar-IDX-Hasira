@@ -25,6 +25,10 @@ jobs:
           node-version: "20"
 
       - name: Ambil data FRED + Yahoo, tulis data/macro.json
+        env:
+          # key gratis dari fredaccount.stlouisfed.org → API Keys; simpan di
+          # Settings → Secrets and variables → Actions → FRED_API_KEY
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: node scripts/macro-update.js
 
       - name: Commit kalau ada perubahan
