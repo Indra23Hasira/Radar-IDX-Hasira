@@ -1,49 +1,45 @@
 {
-  "asOf": "2026-12-16T09:57:41.859Z",
+  "asOf": "2026-12-17T02:46:53.296Z",
   "curve": {
-    "t10y2y": 0.17,
-    "t10y3m": 0.45,
+    "t10y2y": 0.19,
+    "t10y3m": 0.51,
     "state": "normal",
-    "date": "2026-12-15"
+    "date": "2026-12-16"
   },
   "hy": {
-    "value": 3.85,
-    "chg20": 0.51,
+    "value": 3.91,
+    "chg20": 0.48,
     "level": "normal",
-    "date": "2026-12-14"
+    "date": "2026-12-15"
   },
   "dollar": {
     "broad": 125.16,
     "broadChg20Pct": 2.14,
     "broadDate": "2026-12-11",
-    "dxy": 106.2,
-    "dxyChg5Pct": 1.4,
+    "dxy": 106.47,
+    "dxyChg5Pct": 0.76,
     "dxyTrend": "up",
-    "dxyDate": "2026-12-16"
+    "dxyDate": "2026-12-17"
   },
   "us10y": {
-    "value": 4.86,
-    "chg20": -0.29,
-    "date": "2026-12-14"
+    "value": 4.84,
+    "chg20": -0.28,
+    "date": "2026-12-15"
   },
   "fedFunds": 4.14,
   "idr": {
-    "value": 18390,
-    "chg5Pct": 0.06,
-    "chg20Pct": 4.13,
+    "value": 18400.9,
+    "chg5Pct": 0.12,
+    "chg20Pct": 4.2,
     "date": "2026-12-16"
   },
-  "score": 15,
+  "score": 30,
   "label": "caution",
   "labelText": "Makro hati-hati",
   "reasons": [
     {
-      "pts": -15,
-      "text": "Spread HY melebar 0.51 poin dalam ±1 bulan: risk-off mulai"
-    },
-    {
       "pts": 5,
-      "text": "Kurva yield normal (0.17)"
+      "text": "Kurva yield normal (0.19)"
     },
     {
       "pts": -15,
@@ -51,7 +47,7 @@
     },
     {
       "pts": -10,
-      "text": "Rupiah melemah 4.1% dalam ±1 bulan (USD/IDR 18390)"
+      "text": "Rupiah melemah 4.2% dalam ±1 bulan (USD/IDR 18401)"
     }
   ],
   "errors": [],
@@ -100,6 +96,11 @@
     {
       "date": "2026-12-16",
       "score": 15,
+      "label": "caution"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 30,
       "label": "caution"
     }
   ]
