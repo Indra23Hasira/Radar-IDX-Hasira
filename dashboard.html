@@ -275,6 +275,16 @@
   .gm-reasons{ margin:0; padding-left:18px; font-size:11.5px; color:var(--text-dim); display:flex; flex-direction:column; gap:2px; }
   .gm-reasons .pos{ color:var(--positive); } .gm-reasons .neg{ color:var(--negative); }
   .gm-foot{ font-size:10.5px; color:var(--text-faint); }
+  /* Jam siklus ekonomi AS (field cycle di data/macro.json) */
+  .cyc-box{ flex-basis:100%; border-top:1px dashed var(--border); padding-top:14px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .cyc-map{ width:210px; height:auto; flex:none; }
+  .cyc-map text{ font-family:'Inter',sans-serif; fill:var(--text-dim); font-size:10.5px; }
+  .cyc-map .on{ fill:var(--text); font-weight:600; }
+  .cyc-body{ flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .cyc-badge{ font-family:'IBM Plex Mono'; font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid currentColor; white-space:nowrap; }
+  .cyc-lead{ font-size:13px; color:var(--text); font-weight:600; }
+  .cyc-note{ font-size:12px; color:var(--text-dim); line-height:1.5; }
+  .cyc-note b{ color:var(--text); font-weight:600; }
   /* Monte Carlo simulasi modal */
   .mc-box{ margin-top:14px; padding:12px 14px; background:var(--panel); border:1px solid var(--border); border-radius:6px; display:flex; flex-direction:column; gap:8px; }
   .mc-title{ font-size:13px; font-weight:600; color:var(--text); }
@@ -2880,6 +2890,46 @@
       <ul class="gm-reasons">${reasons}</ul>
       <div class="gm-foot">Sumber: ${m.source || 'FRED + Yahoo'} · update ${updated} · skor 50 = netral, ≥60 mendukung, ≤40 hati-hati. Informasi saja: tidak mengubah skor radar maupun aturan entry. Pasca-inversi = kurva yield baru keluar dari terbalik.</div>`;
   }
+  // ---------- Kartu jam siklus ekonomi AS (scripts/lib/cycle.js → macro.json.cycle) ----------
+  // Informasi saja. Versi lengkap (sektor, angka dasar, hasil uji) ada di Radar US tab Siklus.
+  const CYC = {
+    goldilocks:  { name:'Goldilocks',  asset:'saham',     c:'#3ECF8E', lead:'Ekonomi AS tumbuh, kenaikan harga melambat.' },
+    overheating: { name:'Overheating', asset:'komoditas', c:'#E8A33D', lead:'Ekonomi AS masih tumbuh, tapi harga-harga ikut naik.' },
+    recession:   { name:'Recession',   asset:'obligasi',  c:'#60A5FA', lead:'Ekonomi AS melemah, kenaikan harga juga melambat.' },
+    stagflation: { name:'Stagflation', asset:'emas',      c:'#F472B6', lead:'Ekonomi AS melemah, tapi harga-harga tetap naik.' },
+  };
+  function renderCycleCard(){
+    const el = document.getElementById('cycBox');
+    if(!el) return;
+    const c = globalMacro && globalMacro.cycle;
+    if(!c || !CYC[c.phase]){ el.style.display = 'none'; return; }
+    el.style.display = '';
+    const p = CYC[c.phase], n = CYC[c.next.phase], shift = c.confidence === 'peralihan';
+    const bln = (m, long) => new Date(m + '-15T00:00:00').toLocaleDateString('id-ID', { month: long ? 'long' : 'short', year: long ? 'numeric' : '2-digit' });
+    const t = c.trail.slice(-6);
+    const lim = Math.max(1.2, 1.25 * Math.max(...t.map(q => Math.max(Math.abs(q.g), Math.abs(q.i)))));
+    const pts = t.map(q => [105 + (q.i / lim) * 92, 80 - (q.g / lim) * 62]);
+    const [nx, ny] = pts[pts.length - 1];
+    const quad = (k, x, y) => `<rect x="${x}" y="${y}" width="103" height="78" fill="${CYC[k].c}" fill-opacity="${k === c.phase ? 0.28 : 0.09}"/>`;
+    const lbl = (k, x, y, a) => `<text x="${x}" y="${y}" text-anchor="${a}" class="${k === c.phase ? 'on' : ''}">${CYC[k].name}</text>`;
+    const flip = c.next.flip === 'growth' ? `pertumbuhan berbalik ${c.growth.pos > 0 ? 'turun' : 'naik'}` : `inflasi berbalik ${c.inflation.pos > 0 ? 'turun' : 'naik'}`;
+    el.innerHTML = `
+      <svg class="cyc-map" viewBox="0 0 210 176" role="img" aria-label="Peta siklus ekonomi AS, posisi ${bln(c.month, true)} di ${CYC[c.dot].name}">
+        ${quad('goldilocks', 2, 2)}${quad('overheating', 105, 2)}${quad('recession', 2, 80)}${quad('stagflation', 105, 80)}
+        <line x1="2" y1="80" x2="208" y2="80" stroke="#5C6577"/><line x1="105" y1="2" x2="105" y2="158" stroke="#5C6577"/>
+        ${lbl('goldilocks', 8, 16, 'start')}${lbl('overheating', 202, 16, 'end')}${lbl('recession', 8, 151, 'start')}${lbl('stagflation', 202, 151, 'end')}
+        <polyline points="${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#8992A6" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="#D4A857" stroke="#11161F" stroke-width="2"/>
+        <text x="2" y="171">← inflasi turun</text><text x="208" y="171" text-anchor="end">inflasi naik →</text>
+      </svg>
+      <div class="cyc-body">
+        <div class="gm-row" style="gap:10px;"><span class="gm-title">🧭 Siklus ekonomi AS</span><span class="cyc-badge" style="color:${p.c}">${p.name}</span></div>
+        <div class="cyc-lead">${p.lead}</div>
+        <div class="cyc-note">${shift ? '<b>Fase peralihan</b>, arahnya belum jelas' : `Keyakinan <b>${c.confidence}</b>`}: ${c.agree} dari ${c.total} cara hitung sepakat. Pertumbuhan ${c.growth.up} dari 6 ukuran naik, inflasi ${c.inflation.up} dari 6 ukuran naik.</div>
+        <div class="cyc-note">${c.dot !== c.phase ? `<b>Belum kompak:</b> suara terbanyak ${p.name}, tapi posisi rata-ratanya masih di ${CYC[c.dot].name}.` : `<b>Waspadai:</b> kalau ${flip}, fase pindah ke ${n.name} (${n.asset}).`}</div>
+        <div class="gm-foot">Titik emas = posisi terakhir, garis = 6 bulan terakhir. Data s/d ${bln(c.month, true)}. Ini siklus AS, belum tentu sama dengan Indonesia. Informasi saja, tidak mengubah skor radar maupun aturan entry. <a href="https://indra23hasira.github.io/Radar-US/" target="_blank" rel="noopener" style="color:var(--gold);">Detail di Radar US, tab Siklus</a></div>
+      </div>`;
+  }
   let fundamentalDocsCache = null; // cache array {id, ...data} dari collection fundamentalData
   let holdPrefill = null; // {ticker, companyName} — dipakai buat lompat dari Kandidat/Edit ke form Input
 
@@ -2972,7 +3022,7 @@
   // APBN) tetap jalan normal terlepas dari ini.
   async function fetchDXY(){
     const m = await loadGlobalMacro();
-    renderGlobalMacroBox();
+    renderGlobalMacroBox(); renderCycleCard();
     if(m && m.dollar && m.dollar.dxy != null){
       dxyData = { price: m.dollar.dxy, changePct5d: m.dollar.dxyChg5Pct ?? 0, trend: m.dollar.dxyTrend || 'sideways', fetchedAt: m.asOf };
       const badge = document.getElementById('dxyBadge');
@@ -3039,10 +3089,11 @@
         </div>
         <button class="btn-edit-macro" id="btnEditMacro">✏️ Edit Status Makro</button>
         <div class="gm-box" id="gmBox"></div>
+        <div class="cyc-box" id="cycBox" style="display:none;"></div>
       `;
       document.getElementById('btnEditMacro').addEventListener('click', () => renderMacroPanel(false));
       renderDXYBadge();
-      renderGlobalMacroBox();
+      renderGlobalMacroBox(); renderCycleCard();
     }else{
       panel.innerHTML = `
         <div class="fund-grid" style="flex:1; margin-bottom:0;">

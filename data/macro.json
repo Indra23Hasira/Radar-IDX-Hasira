@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-30T02:58:54.523Z",
+  "asOf": "2026-12-30T10:24:19.574Z",
   "curve": {
     "t10y2y": 0.22,
     "t10y3m": 0.6,
@@ -16,8 +16,8 @@
     "broad": 125.37,
     "broadChg20Pct": 1.02,
     "broadDate": "2026-12-24",
-    "dxy": 106.78,
-    "dxyChg5Pct": 0.63,
+    "dxy": 106.89,
+    "dxyChg5Pct": 0.74,
     "dxyTrend": "up",
     "dxyDate": "2026-12-30"
   },
@@ -28,9 +28,9 @@
   },
   "fedFunds": 4.14,
   "idr": {
-    "value": 18458,
-    "chg5Pct": 0.43,
-    "chg20Pct": 1.15,
+    "value": 18480,
+    "chg5Pct": 0.55,
+    "chg20Pct": 1.27,
     "date": "2026-12-30"
   },
   "score": 47,
@@ -48,6 +48,233 @@
   ],
   "errors": [],
   "source": "FRED (St. Louis Fed) + Yahoo Finance",
+  "cycle": {
+    "asOf": "2026-12-30T10:24:20.309Z",
+    "month": "2026-11",
+    "phase": "overheating",
+    "dot": "overheating",
+    "since": "2026-09",
+    "agree": 7,
+    "total": 12,
+    "votes": {
+      "goldilocks": 1,
+      "overheating": 7,
+      "recession": 1,
+      "stagflation": 3
+    },
+    "confidence": "sedang",
+    "growth": {
+      "pos": 0.3,
+      "up": 4,
+      "of": 6
+    },
+    "inflation": {
+      "pos": 0.92,
+      "up": 5,
+      "of": 6
+    },
+    "next": {
+      "phase": "stagflation",
+      "flip": "growth"
+    },
+    "readings": {
+      "indpro": {
+        "now": 1.84,
+        "ago6": 1.21
+      },
+      "payems": {
+        "now": 0.48,
+        "ago6": 0.23
+      },
+      "income": {
+        "now": 0.94,
+        "ago6": 0.61
+      },
+      "cfnai3": {
+        "now": -0.05,
+        "ago6": -0.03
+      },
+      "cpi": {
+        "now": 3.73,
+        "ago6": 4.17
+      },
+      "core": {
+        "now": 2.93,
+        "ago6": 2.82
+      }
+    },
+    "trail": [
+      {
+        "m": "2024-12",
+        "g": -0.19,
+        "i": -0.3,
+        "phase": "recession",
+        "agree": 5
+      },
+      {
+        "m": "2025-01",
+        "g": 0.45,
+        "i": -0.02,
+        "phase": "goldilocks",
+        "agree": 4
+      },
+      {
+        "m": "2025-02",
+        "g": 0.71,
+        "i": -0.47,
+        "phase": "goldilocks",
+        "agree": 5
+      },
+      {
+        "m": "2025-03",
+        "g": 0.53,
+        "i": -1.58,
+        "phase": "goldilocks",
+        "agree": 10
+      },
+      {
+        "m": "2025-04",
+        "g": 0.36,
+        "i": -1.76,
+        "phase": "goldilocks",
+        "agree": 8
+      },
+      {
+        "m": "2025-05",
+        "g": -0.5,
+        "i": -1.46,
+        "phase": "recession",
+        "agree": 10
+      },
+      {
+        "m": "2025-06",
+        "g": -0.92,
+        "i": -0.22,
+        "phase": "recession",
+        "agree": 8
+      },
+      {
+        "m": "2025-07",
+        "g": -0.36,
+        "i": 0.14,
+        "phase": "recession",
+        "agree": 6
+      },
+      {
+        "m": "2025-08",
+        "g": -0.22,
+        "i": 0.63,
+        "phase": "overheating",
+        "agree": 5
+      },
+      {
+        "m": "2025-09",
+        "g": -0.19,
+        "i": 0.63,
+        "phase": "stagflation",
+        "agree": 5
+      },
+      {
+        "m": "2025-10",
+        "g": -0.86,
+        "i": -0.18,
+        "phase": "stagflation",
+        "agree": 8
+      },
+      {
+        "m": "2025-11",
+        "g": -0.47,
+        "i": -0.89,
+        "phase": "recession",
+        "agree": 10
+      },
+      {
+        "m": "2025-12",
+        "g": -0.52,
+        "i": -1.01,
+        "phase": "recession",
+        "agree": 12
+      },
+      {
+        "m": "2026-01",
+        "g": -0.17,
+        "i": -1.41,
+        "phase": "recession",
+        "agree": 8
+      },
+      {
+        "m": "2026-02",
+        "g": 0.22,
+        "i": -1.18,
+        "phase": "recession",
+        "agree": 8
+      },
+      {
+        "m": "2026-03",
+        "g": 0.28,
+        "i": 0.11,
+        "phase": "overheating",
+        "agree": 3
+      },
+      {
+        "m": "2026-04",
+        "g": 0.25,
+        "i": 1.26,
+        "phase": "overheating",
+        "agree": 4
+      },
+      {
+        "m": "2026-05",
+        "g": 0.29,
+        "i": 1.85,
+        "phase": "overheating",
+        "agree": 6
+      },
+      {
+        "m": "2026-06",
+        "g": 0.46,
+        "i": 0.25,
+        "phase": "overheating",
+        "agree": 4
+      },
+      {
+        "m": "2026-07",
+        "g": 0.3,
+        "i": -0.37,
+        "phase": "goldilocks",
+        "agree": 4
+      },
+      {
+        "m": "2026-08",
+        "g": 0.29,
+        "i": -0.67,
+        "phase": "goldilocks",
+        "agree": 7
+      },
+      {
+        "m": "2026-09",
+        "g": 0.28,
+        "i": 0.18,
+        "phase": "overheating",
+        "agree": 5
+      },
+      {
+        "m": "2026-10",
+        "g": 0.38,
+        "i": 0.88,
+        "phase": "overheating",
+        "agree": 5
+      },
+      {
+        "m": "2026-11",
+        "g": 0.3,
+        "i": 0.92,
+        "phase": "overheating",
+        "agree": 7
+      }
+    ],
+    "source": "FRED (St. Louis Fed)"
+  },
   "history": [
     {
       "date": "2026-12-02",
