@@ -1,36 +1,36 @@
 {
-  "asOf": "2026-12-31T03:03:16.004Z",
+  "asOf": "2027-01-01T03:12:22.548Z",
   "curve": {
     "t10y2y": 0.23,
-    "t10y3m": 0.6,
+    "t10y3m": 0.75,
     "state": "normal",
-    "date": "2026-12-30"
+    "date": "2026-12-31"
   },
   "hy": {
-    "value": 3.51,
-    "chg20": -0.09,
+    "value": 3.56,
+    "chg20": 0.05,
     "level": "normal",
-    "date": "2026-12-29"
+    "date": "2026-12-30"
   },
   "dollar": {
     "broad": 125.37,
     "broadChg20Pct": 1.02,
     "broadDate": "2026-12-24",
-    "dxy": 106.97,
-    "dxyChg5Pct": 0.56,
+    "dxy": 107.45,
+    "dxyChg5Pct": 1.01,
     "dxyTrend": "up",
     "dxyDate": "2026-12-31"
   },
   "us10y": {
-    "value": 5.07,
-    "chg20": 0.14,
-    "date": "2026-12-29"
+    "value": 5.06,
+    "chg20": 0,
+    "date": "2026-12-30"
   },
   "fedFunds": 4.14,
   "idr": {
-    "value": 18458,
-    "chg5Pct": 0.31,
-    "chg20Pct": 3.39,
+    "value": 18478,
+    "chg5Pct": 0.42,
+    "chg20Pct": 3.5,
     "date": "2026-12-31"
   },
   "score": 37,
@@ -47,13 +47,13 @@
     },
     {
       "pts": -10,
-      "text": "Rupiah melemah 3.4% dalam ±1 bulan (USD/IDR 18458)"
+      "text": "Rupiah melemah 3.5% dalam ±1 bulan (USD/IDR 18478)"
     }
   ],
   "errors": [],
   "source": "FRED (St. Louis Fed) + Yahoo Finance",
   "cycle": {
-    "asOf": "2026-12-31T03:03:16.392Z",
+    "asOf": "2027-01-01T03:12:22.930Z",
     "month": "2026-11",
     "phase": "overheating",
     "dot": "overheating",
@@ -377,6 +377,11 @@
     },
     {
       "date": "2026-12-31",
+      "score": 37,
+      "label": "caution"
+    },
+    {
+      "date": "2027-01-01",
       "score": 37,
       "label": "caution"
     }
